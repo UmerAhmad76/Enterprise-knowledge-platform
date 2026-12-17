@@ -6,7 +6,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from core.common.errors import AccessDeniedError, NotFoundError
-from core.db.models import Group, User, user_groups
+from core.db.models import Group, Tenant, User, user_groups
 
 
 @dataclass(frozen=True)
@@ -24,7 +24,8 @@ def resolve_principals(session: Session, tenant_id: uuid.UUID, user_id: uuid.UUI
     # Cross-tenant ya missing user ko ek hi error: data ke wajood ka pata nahi chalna chahiye
     if user is None or user.tenant_id != tenant_id:
         raise NotFoundError("user not found")
-    if not user.is_active:
+    tenant = session.get(Tenant, tenant_id)
+    if tenant is None or not tenant.is_active or not user.is_active:
         raise AccessDeniedError("user is inactive")
 
     # Join Group par tenant filter: defense in depth, agar membership data corrupt ho to bhi

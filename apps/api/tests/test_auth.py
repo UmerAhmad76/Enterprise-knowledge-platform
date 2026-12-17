@@ -54,3 +54,9 @@ def test_dev_token_is_hidden_outside_dev(monkeypatch):
     finally:
         monkeypatch.undo()
         get_settings.cache_clear()
+
+def test_token_without_expiry_is_rejected():
+    settings = get_settings()
+    token = jwt.encode({"sub": str(uuid.uuid4()), "tenant": str(uuid.uuid4())},
+                       settings.jwt_secret, algorithm=settings.jwt_algorithm)
+    assert client.get("/me", headers={"Authorization": f"Bearer {token}"}).status_code == 401

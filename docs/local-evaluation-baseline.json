@@ -1,0 +1,128 @@
+{
+  "backend": "local",
+  "k": 5,
+  "cases": [
+    {
+      "id": "leave-01",
+      "kind": "quality",
+      "retrieved_titles": [
+        "Leave Policy",
+        "Onboarding Guide"
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "leaked_titles": []
+    },
+    {
+      "id": "leave-02",
+      "kind": "quality",
+      "retrieved_titles": [
+        "Leave Policy",
+        "Onboarding Guide"
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "leaked_titles": []
+    },
+    {
+      "id": "leave-03",
+      "kind": "quality",
+      "retrieved_titles": [
+        "Leave Policy",
+        "Onboarding Guide"
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "leaked_titles": []
+    },
+    {
+      "id": "onboard-01",
+      "kind": "quality",
+      "retrieved_titles": [
+        "Onboarding Guide",
+        "Leave Policy"
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "leaked_titles": []
+    },
+    {
+      "id": "onboard-02",
+      "kind": "quality",
+      "retrieved_titles": [
+        "Onboarding Guide",
+        "Leave Policy"
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "leaked_titles": []
+    },
+    {
+      "id": "salary-01",
+      "kind": "quality",
+      "retrieved_titles": [
+        "Salary Reviews"
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "leaked_titles": []
+    },
+    {
+      "id": "salary-02",
+      "kind": "quality",
+      "retrieved_titles": [
+        "Salary Reviews"
+      ],
+      "recall": 1.0,
+      "mrr": 1.0,
+      "ndcg": 1.0,
+      "leaked_titles": []
+    },
+    {
+      "id": "acl-01",
+      "kind": "acl",
+      "retrieved_titles": [
+        "Onboarding Guide",
+        "Leave Policy"
+      ],
+      "recall": null,
+      "mrr": null,
+      "ndcg": null,
+      "leaked_titles": []
+    },
+    {
+      "id": "acl-02",
+      "kind": "acl",
+      "retrieved_titles": [
+        "Salary Reviews"
+      ],
+      "recall": null,
+      "mrr": null,
+      "ndcg": null,
+      "leaked_titles": []
+    },
+    {
+      "id": "acl-03",
+      "kind": "acl",
+      "retrieved_titles": [
+        "Salary Reviews"
+      ],
+      "recall": null,
+      "mrr": null,
+      "ndcg": null,
+      "leaked_titles": []
+    }
+  ],
+  "mean_recall": 1.0,
+  "mean_mrr": 1.0,
+  "mean_ndcg": 1.0,
+  "total_leaks": 0,
+  "passed": true,
+  "failures": []
+}

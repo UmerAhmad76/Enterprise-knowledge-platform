@@ -68,3 +68,9 @@ def test_with_acl_wraps_user_query_with_filter(db_session, world):
 
     assert wrapped["bool"]["must"] == [user_query]
     assert wrapped["bool"]["filter"] == [build_acl_filter(p)]
+
+def test_inactive_tenant_is_denied(db_session, world):
+    world["acme"].is_active = False
+    db_session.flush()
+    with pytest.raises(AccessDeniedError):
+        resolve_principals(db_session, world["acme"].id, world["alice"].id)

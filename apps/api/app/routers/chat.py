@@ -5,6 +5,7 @@ import uuid
 from core.acl.principals import Principals
 from core.db.models import ChatQuery
 from core.generation.answer import SourceChunk, generate_answer
+from core.retrieval.authorization import authorize_chunks
 from core.retrieval.pipeline import retrieve
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
@@ -36,6 +37,8 @@ def chat(
             top_k=body.top_k,
             reranker=services.reranker,
         )
+        if services.authorize:
+            chunks = authorize_chunks(db, principals, chunks)
     except Exception as exc:  # OpenSearch down, embedder error, etc. ACL se pehle hi rukta hai, leak ka risk nahi
         raise HTTPException(status_code=503, detail="Search is temporarily unavailable") from exc
 

@@ -3,6 +3,7 @@ from dataclasses import dataclass, field
 
 from core.generation.citations import Citation, resolve_citations
 from core.llm.base import LLM
+from core.llm.extractive import ExtractiveLLM
 from core.llm.prompts import DEFAULT_PROMPT_VERSION, PROMPTS
 
 
@@ -46,7 +47,10 @@ def generate_answer(
     user_message = prompt.build_user_message(
         question, [(i, c.title, c.text) for i, c in numbered.items()]
     )
-    raw = llm.complete(prompt.SYSTEM_PROMPT, user_message, max_tokens=max_tokens)
+    if isinstance(llm, ExtractiveLLM):
+        raw = llm.answer(question, [(i, c.title, c.text) for i, c in numbered.items()], max_tokens)
+    else:
+        raw = llm.complete(prompt.SYSTEM_PROMPT, user_message, max_tokens=max_tokens)
 
     citation_map = {
         i: Citation(number=i, chunk_id=c.chunk_id, document_id=c.document_id, title=c.title)

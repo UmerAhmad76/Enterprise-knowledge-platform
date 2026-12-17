@@ -644,3 +644,6 @@ textarea:focus {
   color: var(--danger);
   font-size: 13px;
 }
+.citation-item { max-width: 100%; }
+button.cite { cursor: pointer; font: inherit; }
+.citation-detail { white-space: pre-wrap; overflow-wrap: anywhere; margin-top: .5rem; padding: .75rem; border: 1px solid currentColor; border-radius: .5rem; font-size: .875rem; }

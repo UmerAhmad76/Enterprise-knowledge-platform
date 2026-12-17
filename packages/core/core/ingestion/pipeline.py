@@ -51,6 +51,10 @@ def sync_source(
             chunks = chunk_text(parsed.text, max_tokens=max_tokens, overlap_tokens=overlap_tokens)
             store.upsert_document(raw, digest, parsed.title, chunks)
         except (OSError, ValueError):
+            # A previously indexed but unreadable file must not retain old grants/text.
+            if external_id in known:
+                store.mark_deleted(external_id)
+                report.deleted_ids.append(external_id)
             report.failed.append(external_id)
             continue
 

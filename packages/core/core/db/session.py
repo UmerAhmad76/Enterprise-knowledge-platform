@@ -6,6 +6,8 @@ from sqlalchemy.orm import Session, sessionmaker
 
 def make_engine(database_url: str) -> Engine:
     """Builds an engine with connection health checks so dead connections are recycled."""
+    if database_url.startswith("sqlite"):
+        return create_engine(database_url, pool_pre_ping=True)
     return create_engine(database_url, pool_pre_ping=True, pool_size=10, max_overflow=20)
 
 

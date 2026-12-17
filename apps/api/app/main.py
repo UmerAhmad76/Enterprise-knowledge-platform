@@ -11,6 +11,7 @@ from app.routers import auth as auth_router
 from app.routers import chat as chat_router
 from app.routers import feedback as feedback_router
 from app.routers import me as me_router
+from app.routers import search as search_router
 
 settings = get_settings()
 
@@ -27,6 +28,7 @@ app.include_router(auth_router.router)
 app.include_router(me_router.router)
 app.include_router(chat_router.router)
 app.include_router(feedback_router.router)
+app.include_router(search_router.router)
 
 
 @app.get("/health", tags=["system"])

@@ -79,6 +79,7 @@ def world():
         search=make_search(index),
         llm=FakeLLM(reply="Answer [1]."),
         reranker=NoopReranker(),
+        authorize=False,
     )
     yield {"SessionLocal": SessionLocal, "index": index, **ids}
     app.dependency_overrides.clear()

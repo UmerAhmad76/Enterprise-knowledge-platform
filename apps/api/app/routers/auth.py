@@ -19,7 +19,7 @@ def dev_token(body: DevTokenRequest, db: Session = Depends(get_db)) -> TokenResp
         raise HTTPException(status_code=404, detail="not found")
 
     tenant = db.execute(select(Tenant).where(Tenant.slug == body.tenant_slug)).scalar_one_or_none()
-    if tenant is None:
+    if tenant is None or not tenant.is_active:
         raise HTTPException(status_code=404, detail="tenant not found")
 
     user = db.execute(

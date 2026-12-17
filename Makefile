@@ -1,19 +1,28 @@
-.PHONY: up down install dev-api test lint
+.PHONY: up down install dev-api test lint build-web eval-local
+COMPOSE = docker compose -f deploy/docker/docker-compose.yml
 
 up:
-	docker compose -f deploy/docker/docker-compose.yml up -d
+	$(COMPOSE) up -d --build
 
 down:
-	docker compose -f deploy/docker/docker-compose.yml down
+	$(COMPOSE) down
 
 install:
-	cd packages/core && pip install -e . && cd ../../apps/api && pip install -e ".[dev]"
+	python -m pip install -e './packages/core[dev,anthropic]' -e './apps/api[dev]' -e './apps/worker[dev]'
 
 dev-api:
-	cd apps/api && uvicorn app.main:app --reload --port 8000
+	cd apps/api && python -m uvicorn app.main:app --reload --port 8000
 
 test:
-	cd apps/api && pytest -q
+	cd packages/core && python -m pytest -q
+	cd apps/api && python -m pytest -q
+	cd apps/worker && python -m pytest -q
 
 lint:
-	cd apps/api && ruff check app
+	python -m ruff check apps/api/app
+
+build-web:
+	cd apps/web && npm ci && npm run build
+
+eval-local:
+	python eval/runners/run_retrieval_eval.py --local

@@ -65,7 +65,7 @@ def wired():
     )
     app.dependency_overrides[get_db] = lambda: session
     app.dependency_overrides[get_chat_services] = lambda: ChatServices(
-        embedder=FakeEmbedder(64), search=search, llm=llm, reranker=NoopReranker()
+        embedder=FakeEmbedder(64), search=search, llm=llm, reranker=NoopReranker(), authorize=False
     )
     yield {"session": session, "search_calls": search_calls, "llm": llm, "search_fn": search}
     app.dependency_overrides.clear()
@@ -107,7 +107,7 @@ def test_chat_writes_one_audit_row(wired):
 
 def test_no_hits_returns_fixed_message_and_skips_llm(wired):
     app.dependency_overrides[get_chat_services] = lambda: ChatServices(
-        embedder=FakeEmbedder(64), search=lambda body: [], llm=wired["llm"], reranker=NoopReranker()
+        embedder=FakeEmbedder(64), search=lambda body: [], llm=wired["llm"], reranker=NoopReranker(), authorize=False
     )
 
     response = client.post("/chat", json={"question": "anything"})
@@ -117,7 +117,7 @@ def test_no_hits_returns_fixed_message_and_skips_llm(wired):
 
 def test_llm_failure_returns_503_and_still_saves_audit_row(wired):
     app.dependency_overrides[get_chat_services] = lambda: ChatServices(
-        embedder=FakeEmbedder(64), search=wired["search_fn"], llm=BrokenLLM(), reranker=NoopReranker()
+        embedder=FakeEmbedder(64), search=wired["search_fn"], llm=BrokenLLM(), reranker=NoopReranker(), authorize=False
     )
 
     response = client.post("/chat", json={"question": "How many leave days?"})
@@ -136,7 +136,7 @@ def test_search_failure_returns_503_without_audit_row(wired):
         raise RuntimeError("opensearch unreachable")
 
     app.dependency_overrides[get_chat_services] = lambda: ChatServices(
-        embedder=FakeEmbedder(64), search=broken_search, llm=wired["llm"], reranker=NoopReranker()
+        embedder=FakeEmbedder(64), search=broken_search, llm=wired["llm"], reranker=NoopReranker(), authorize=False
     )
 
     response = client.post("/chat", json={"question": "How many leave days?"})

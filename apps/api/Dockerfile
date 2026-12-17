@@ -14,8 +14,9 @@ RUN apt-get update \
 
 COPY packages/core packages/core
 COPY apps/api apps/api
+COPY scripts scripts
 
-RUN pip install --no-cache-dir ./packages/core ./apps/api
+RUN pip install --no-cache-dir "./packages/core[anthropic]" ./apps/api
 
 WORKDIR /app/apps/api
 EXPOSE 8000

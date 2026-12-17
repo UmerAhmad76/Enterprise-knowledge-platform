@@ -106,7 +106,11 @@ export function sendFeedback(token, queryId, rating, comment) {
     body: {
       query_id: queryId,
       rating,
-      comment: comment || null,
+      ...(comment == null ? {} : { comment }),
     },
   });
+}
+
+export function fetchChunk(token, chunkId) {
+  return apiRequest(`/chunks/${encodeURIComponent(chunkId)}`, { token });
 }

@@ -47,3 +47,14 @@ def test_answer_records_prompt_version_and_model():
     answer = generate_answer("q", make_chunks(), FakeLLM())
     assert answer.prompt_version == DEFAULT_PROMPT_VERSION
     assert answer.model_name == "fake-llm"
+
+def test_local_extractive_provider_returns_grounded_passage():
+    from core.llm.extractive import ExtractiveLLM
+
+    sources = [SourceChunk("c1", "d1", "Policy", "# Policy Annual leave is twenty days.")]
+    answer = generate_answer("How much annual leave?", sources, ExtractiveLLM())
+    assert "Annual leave is twenty days." in answer.text
+    assert [c.chunk_id for c in answer.citations] == ["c1"]
+    unknown = generate_answer("What is the capital of France?", sources, ExtractiveLLM())
+    assert not unknown.citations
+    assert "could not find" in unknown.text

@@ -38,9 +38,10 @@ def decode_token(token: str) -> AuthContext:
     settings = get_settings()
     try:
         # algorithms list pin hai: "alg: none" ya algorithm confusion attacks block hote hen
-        payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm])
+        payload = jwt.decode(token, settings.jwt_secret, algorithms=[settings.jwt_algorithm],
+                             options={"require": ["sub", "tenant", "iat", "exp"]})
         return AuthContext(user_id=uuid.UUID(payload["sub"]), tenant_id=uuid.UUID(payload["tenant"]))
-    except (jwt.PyJWTError, KeyError, ValueError) as exc:
+    except (jwt.PyJWTError, KeyError, ValueError, TypeError, AttributeError) as exc:
         raise HTTPException(
             status_code=401,
             detail="invalid or expired token",

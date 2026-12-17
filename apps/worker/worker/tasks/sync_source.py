@@ -6,7 +6,9 @@ from celery.utils.log import get_task_logger
 from sqlalchemy.exc import OperationalError
 
 from core.db.session import make_engine, make_session_factory
-from core.ingestion.service import run_source_sync
+from core.embeddings.factory import embedder_from_env
+from core.search_index.client import make_opensearch_client
+from core.search_index.sync import sync_and_index
 from worker.celery_app import celery_app
 
 log = get_task_logger(__name__)
@@ -31,7 +33,12 @@ def _get_session_factory():
 def sync_source_task(tenant_id: str, source_id: str) -> dict:
     """IDs string mein aate hen kyunke Celery JSON serialise karta hai. Result dict Redis mein jata hai."""
     with _get_session_factory()() as session:
-        report = run_source_sync(session, uuid.UUID(tenant_id), uuid.UUID(source_id))
+        client = make_opensearch_client(os.environ.get("OPENSEARCH_URL", "http://localhost:9200"))
+        try:
+            report, indexed, _ = sync_and_index(session, client, embedder_from_env(),
+                                                uuid.UUID(tenant_id), uuid.UUID(source_id))
+        finally:
+            client.close()
     log.info(
         "sync done source=%s new=%d changed=%d deleted=%d failed=%d",
         source_id, report.new, report.changed, report.deleted, len(report.failed),
@@ -42,4 +49,6 @@ def sync_source_task(tenant_id: str, source_id: str) -> dict:
         "unchanged": report.unchanged,
         "deleted": report.deleted,
         "failed": report.failed,
+        "acl_updated": report.acl_updated,
+        "indexed": indexed,
     }

@@ -1,0 +1,3 @@
+# Monorepo: install the three subprojects using their pyproject.toml files.
+[tool.ruff]
+target-version = "py311"

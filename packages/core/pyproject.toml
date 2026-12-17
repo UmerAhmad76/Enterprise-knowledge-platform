@@ -6,12 +6,13 @@ dependencies = [
   "sqlalchemy>=2.0",
   "alembic>=1.13",
   "python-dotenv>=1.0",
-  "opensearch-py>=2.7",
+  "opensearch-py>=2.7,<4",
 ]
 
 [project.optional-dependencies]
-dev = ["pytest>=8"]
+dev = ["pytest>=8,<10"]
 anthropic = ["anthropic>=0.40"]
+semantic = ["sentence-transformers>=3,<6"]
 
 [build-system]
 requires = ["setuptools>=68"]
@@ -19,3 +20,5 @@ build-backend = "setuptools.build_meta"
 
 [tool.setuptools.packages.find]
 include = ["core*"]
+[tool.setuptools.package-data]
+core = ["alembic.ini", "db/migrations/script.py.mako", "eval/datasets/golden/*.jsonl", "eval/fixtures/*/*.md"]
